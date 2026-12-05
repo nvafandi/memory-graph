@@ -15,8 +15,8 @@
   const API_URL_STORAGE = "shared_memory_api_url";
 
   const state = {
-    apiKey: localStorage.getItem(API_KEY_STORAGE) || "dev-test-key-123",
-    apiUrl: localStorage.getItem(API_URL_STORAGE) || "",
+    apiKey: localStorage.getItem(API_KEY_STORAGE) || "INrL/ewkcLamG79hhuG17DfdSAqdUh29zDGNGqD3SkI=",
+    apiUrl: localStorage.getItem(API_URL_STORAGE) || "https://memory.nurvan.web.id/api/memory",
     sourceMode: "redis", // "redis" | "sample" | "custom"
     groupMode: "tree",   // "tree" | "flat"
     pattern: "*",
