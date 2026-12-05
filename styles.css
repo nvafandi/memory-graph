@@ -537,6 +537,7 @@ body {
   min-width: max-content;
   width: 100%;
   cursor: pointer;
+  white-space: pre-wrap;
 }
 
 .json-line:nth-child(even) {

@@ -336,7 +336,7 @@
       if (Array.isArray(v)) {
         if (v.length === 0) return { html: '<span class="json-bracket">[]</span>', lines: 1 };
         let inner = v.map((item, i) => formatValue(item, path + "[" + i + "]", depth + 1)).join(",\n");
-        return { html: '<span class="json-bracket">[\\n' + indent + inner + '\\n' + indent + ']</span>', lines: v.length + 2 };
+        return { html: '<span class="json-bracket">[\n' + indent + inner + '\n' + indent + ']</span>', lines: v.length + 2 };
       }
       if (typeof v === "object") {
         const keys = Object.keys(v);
@@ -346,7 +346,7 @@
           const child = formatValue(v[k], childPath, depth + 1);
           return indent + '  <span class="json-key">"' + escapeXml(k) + '"</span>: ' + child.html;
         }).join(",\n");
-        return { html: '{\\n' + indent + inner + '\\n' + indent + '}', lines: keys.length + 2 };
+        return { html: '{\n' + indent + inner + '\n' + indent + '}', lines: keys.length + 2 };
       }
       if (typeof v === "string") return { html: '<span class="json-string">"' + escapeXml(v) + '"</span>', lines: 1 };
       if (typeof v === "number") return { html: '<span class="json-number">' + v + '</span>', lines: 1 };
