@@ -48,9 +48,6 @@
     autoRefreshBtn: document.getElementById("autoRefreshBtn"),
     autoRefreshDot: document.getElementById("autoRefreshDot"),
     autoRefreshLabel: document.getElementById("autoRefreshLabel"),
-    apiKeyBtn: document.getElementById("apiKeyBtn"),
-    apiKeyInput: document.getElementById("apiKeyInput"),
-    closeAuthBtn: document.getElementById("closeAuthBtn"),
     sourceModeBadge: document.getElementById("sourceModeBadge"),
     graphStatsBadge: document.getElementById("graphStatsBadge"),
     foldedBadge: document.getElementById("foldedBadge"),
@@ -72,9 +69,6 @@
     fullViewBtn: document.getElementById("fullViewBtn"),
     pathBar: document.getElementById("pathBar"),
     helpText: document.getElementById("helpText"),
-    authPanel: document.getElementById("authPanel"),
-    authForm: document.getElementById("authForm"),
-    authSubtitle: document.getElementById("authSubtitle"),
     configBtn: document.getElementById("configBtn"),
     configPanel: document.getElementById("configPanel"),
     closeConfigBtn: document.getElementById("closeConfigBtn"),
@@ -859,19 +853,6 @@
         state.searchIndex = (state.searchIndex + delta + state.searchMatches.length) % state.searchMatches.length;
         updateSearchUi();
       }
-
-      // Auth
-      el.authForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        state.apiKey = el.apiKeyInput.value.trim();
-        if (state.apiKey) localStorage.setItem(API_KEY_STORAGE, state.apiKey);
-        else localStorage.removeItem(API_KEY_STORAGE);
-        state.sourceMode = "redis";
-        await fetchRedisMemory({ isManual: true });
-      });
-      el.closeAuthBtn.addEventListener("click", () => {
-        el.authPanel.classList.add("hidden");
-      });
 
       // Config panel
       el.configBtn.addEventListener("click", () => {

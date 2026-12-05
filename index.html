@@ -20,9 +20,6 @@
           <span id="autoRefreshDot" class="live-dot"></span>
           <span id="autoRefreshLabel">Live 5s</span>
         </button>
-        <button id="apiKeyBtn" class="brutal-btn brutal-btn-sm" type="button" data-help="Configure the x-api-key used to authenticate with /api/memory">
-          API Key
-        </button>
         <button id="configBtn" class="brutal-btn brutal-btn-sm" type="button" data-help="Configure API URL and key for Memory Graph">
           Config
         </button>
@@ -40,22 +37,6 @@
       <span><strong>Best on a larger screen.</strong> The JSON &amp; Graph split workspace has more room on desktop.</span>
       <button id="dismissNoticeBtn" class="brutal-btn brutal-btn-xs" type="button">✕</button>
     </div>
-
-    <!-- API Key Auth Banner (shown when 401 or user clicks API Key) -->
-    <section id="authPanel" class="auth-panel hidden" aria-label="Redis API authentication">
-      <div class="auth-panel-left">
-        <span class="badge badge-yellow">AUTH</span>
-        <div>
-          <div class="auth-title">Connect to Shared-Memory Redis API</div>
-          <div id="authSubtitle" class="auth-sub">Enter your <code>MCP_API_KEY</code> (saved locally in this browser) to load live JSON keys from Redis.</div>
-        </div>
-      </div>
-      <form id="authForm" class="auth-form">
-        <input id="apiKeyInput" type="password" class="brutal-input" placeholder="Paste MCP_API_KEY..." autocomplete="off">
-        <button class="brutal-btn brutal-btn-sm brutal-btn-yellow" type="submit">Connect</button>
-        <button id="closeAuthBtn" class="brutal-btn brutal-btn-sm" type="button" title="Hide">✕</button>
-      </form>
-    </section>
 
     <!-- Config Panel (hidden by default) -->
     <section id="configPanel" class="config-panel hidden" aria-label="API Configuration">
